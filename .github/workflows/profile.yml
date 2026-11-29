@@ -1,0 +1,56 @@
+name: Pixel Studio profile
+
+on:
+  schedule:
+    - cron: '7,37 * * * *' # every 30 minutes: weather, clock, commits
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths: ['scripts/**', '.github/workflows/profile.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Draw the images
+        run: node scripts/generate.mjs --out dist --readme README.md
+        env:
+          # Add a PROFILE_TOKEN secret (a personal access token) to also count private contributions.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          # Set a PROFILE_EMAIL repository variable (Settings > Secrets and variables > Actions > Variables)
+          # to show the Email button.
+          PROFILE_EMAIL: ${{ vars.PROFILE_EMAIL }}
+
+      # The images live on their own branch, replaced on every run, so main's history stays clean.
+      - name: Publish the images to the output branch
+        working-directory: dist
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q -b output
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "Draw profile images"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+
+      # The README only changes when the project cards change (new repo, new star order).
+      - name: Commit the README if the project list changed
+        run: |
+          if ! git diff --quiet README.md; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -q -m "Update project cards" README.md
+            git push -q
+          fi
