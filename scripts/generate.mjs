@@ -105,10 +105,11 @@ async function loadGitHub() {
           .catch(() => []),
       ),
   );
-  const commits = lists
-    .flat()
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, CONFIG.commits);
+  const all = lists.flat().sort((a, b) => b.date.localeCompare(a.date));
+  const commits = all.slice(0, CONFIG.commits);
+  // When you last committed to each repo. Unlike pushed_at, the bot's image pushes don't change it.
+  const lastCommit = {};
+  for (const c of all) lastCommit[c.repo] ??= c.date;
 
   const { user } = await graphql(
     `query ($login: String!) {
@@ -132,6 +133,7 @@ async function loadGitHub() {
     repos,
     languages,
     commits,
+    lastCommit,
     days,
     commitTotal: cc.totalCommitContributions,
     prTotal: cc.totalPullRequestContributions,
@@ -808,8 +810,10 @@ async function main() {
     `★ ${plural(stars, 'star', 'stars')}`,
   ].join(' · ');
 
+  // Most stars first, then the repo you committed to most recently.
+  const activeAt = (r) => gh.lastCommit[r.name] ?? r.pushed_at;
   const projects = [...repos]
-    .sort((a, b) => b.stargazers_count - a.stargazers_count || b.pushed_at.localeCompare(a.pushed_at))
+    .sort((a, b) => b.stargazers_count - a.stargazers_count || activeAt(b).localeCompare(activeAt(a)))
     .slice(0, CONFIG.projects);
 
   const files = {

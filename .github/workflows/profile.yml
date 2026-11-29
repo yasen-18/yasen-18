@@ -19,9 +19,9 @@ jobs:
   draw:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
@@ -51,6 +51,6 @@ jobs:
         run: |
           if ! git diff --quiet README.md; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -q -m "Update project cards" README.md
-            git push -q
+              commit -m "Update project cards and links" README.md
+            git push origin HEAD:main
           fi
