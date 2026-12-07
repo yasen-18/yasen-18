@@ -14,8 +14,8 @@ The window shows the weather in Sofia right now. The monitor scrolls my latest c
 <p><img src="https://raw.githubusercontent.com/yasen-18/yasen-18/output/projects.svg" alt="Projects" width="100%"></p>
 
 <!-- projects:start -->
-<a href="https://github.com/yasen-18/yasen-18"><img src="https://raw.githubusercontent.com/yasen-18/yasen-18/output/project-1.svg" alt="yasen-18" width="49%"></a> <a href="https://github.com/yasen-18/Upgraded-File-Explorer"><img src="https://raw.githubusercontent.com/yasen-18/yasen-18/output/project-2.svg" alt="Upgraded-File-Explorer" width="49%"></a>
-<a href="https://github.com/yasen-18/IT-homework-iron-man-site"><img src="https://raw.githubusercontent.com/yasen-18/yasen-18/output/project-3.svg" alt="IT-homework-iron-man-site" width="49%"></a> <a href="https://github.com/yasen-18/test1"><img src="https://raw.githubusercontent.com/yasen-18/yasen-18/output/project-4.svg" alt="test1" width="49%"></a>
+<a href="https://github.com/yasen-18/IT-homework-flashcards"><img src="https://raw.githubusercontent.com/yasen-18/yasen-18/output/project-1.svg" alt="IT-homework-flashcards" width="49%"></a> <a href="https://github.com/yasen-18/yasen-18"><img src="https://raw.githubusercontent.com/yasen-18/yasen-18/output/project-2.svg" alt="yasen-18" width="49%"></a>
+<a href="https://github.com/yasen-18/Upgraded-File-Explorer"><img src="https://raw.githubusercontent.com/yasen-18/yasen-18/output/project-3.svg" alt="Upgraded-File-Explorer" width="49%"></a> <a href="https://github.com/yasen-18/IT-homework-iron-man-site"><img src="https://raw.githubusercontent.com/yasen-18/yasen-18/output/project-4.svg" alt="IT-homework-iron-man-site" width="49%"></a>
 <!-- projects:end -->
 
 <p><img src="https://raw.githubusercontent.com/yasen-18/yasen-18/output/activity.svg" alt="Contribution activity over the last 26 weeks" width="100%"></p>
