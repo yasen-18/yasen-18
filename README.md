@@ -44,7 +44,7 @@
 When the code compiles, I play **bass**, conquer video games, and rewatch every **MCU** and **X-Men** film (strictly for strategic research).
 
 <!-- working:start -->
-⚔️ **Currently conquering:** [quiet-knight](https://github.com/yasen-18/quiet-knight) (A tiny, calm pixel knight that keeps you company in a corner of your Windows desktop)
+⚔️ **Currently conquering:** [petmaker](https://github.com/yasen-18/petmaker) (Turn one picture into an animated desktop pet (Windows, offline))
 <!-- working:end -->
 
 - 🏰 **Throne:** Sofia, Bulgaria
