@@ -71,7 +71,7 @@ When I'm not coding, I'm slapping a **bass**, stuck on a boss fight or cooking s
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yasen-18/yasen-18/main/assets/title-kitchen-dark.svg"><img src="https://raw.githubusercontent.com/yasen-18/yasen-18/main/assets/title-kitchen-light.svg" width="620" alt="The kitchen: cooking"></picture></h3>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/yasen-18/yasen-18/main/assets/kitchen.svg" width="100%" alt="Pixel Yasen in an apron stirring a pot, next to a menu board with a placeholder for my signature dish">
+  <img src="https://raw.githubusercontent.com/yasen-18/yasen-18/main/assets/kitchen.svg" width="100%" alt="Pixel Yasen in an apron, cooking in the kitchen">
 </p>
 
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yasen-18/yasen-18/main/assets/title-stats-dark.svg"><img src="https://raw.githubusercontent.com/yasen-18/yasen-18/main/assets/title-stats-light.svg" width="620" alt="High scores: GitHub progress"></picture></h3>

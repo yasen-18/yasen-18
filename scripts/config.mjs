@@ -44,7 +44,7 @@ export default {
     { name: 'Star Wars Jedi: Survivor', item: 'moons' },
   ],
 
-  // Your signature dish in quotes. null shows the placeholder.
+  // Your signature dish in quotes, for the menu board in the kitchen. null hides the board.
   signatureDish: null,
 
   // The shared bass tab. It opens with the first two bars of the verse, a short credited quote. The full tab:

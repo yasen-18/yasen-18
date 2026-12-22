@@ -422,6 +422,28 @@ export function ticketSvg({ title, seat, color, dark, lines }) {
 
 /* ---- cooking ----------------------------------------------------------- */
 
+/** The chalkboard with the signature dish. */
+function menuBoard(dish) {
+  const lines = wrap(dish.toUpperCase(), 18, 2), px = Math.min(3.5, 336 / Math.max(...lines.map((l) => pixelWidth(l, 1))));
+  return rect(424, 24, 392, 146, C.woodD) + rect(434, 34, 372, 126, '#2B3652') + pixelCenter("TODAY'S SIGNATURE DISH", 620, 50, 2.5, C.sun) + rect(500, 78, 240, 2, C.coral) +
+    lines.map((l, i) => pixelCenter(l, 620, (lines.length === 1 ? 97 : 88) + i * 30, px, C.cream)).join('') + pixelCenter('SECONDS ENCOURAGED', 620, 142, 1.6, C.light);
+}
+
+/** What hangs there while no dish is set: a window with Vitosha in it, basil on the sill and a spice shelf. */
+function kitchenWall() {
+  let s = rect(436, 14, 216, 128, C.woodD) + rect(446, 24, 196, 108, '#7FB8E4') + rect(446, 24, 196, 30, '#6BA6D8') + rect(470, 42, 42, 6, C.cream) + rect(482, 36, 24, 6, C.cream) + rect(588, 40, 36, 6, C.cream);
+  for (let x = 446; x < 642; x += 7) {
+    const h = Math.round((62 - Math.abs(x - 556) * 0.36) / 6) * 6; // the wide dome of the mountain, in steps
+    s += rect(x, 120 - h, 7, h, '#4B6A8C') + (h > 48 ? rect(x, 120 - h, 7, h - 42, C.cream) : '');
+  }
+  s += rect(446, 114, 196, 18, '#5E8F5C') + rect(446, 114, 196, 4, '#74A86F') + rect(541, 24, 6, 108, C.woodD) + rect(446, 53, 196, 5, C.woodD) + rect(426, 140, 236, 8, C.woodL) + rect(426, 148, 236, 3, C.woodD);
+  s += rect(596, 122, 30, 18, C.coral) + rect(593, 118, 36, 6, C.coralD) + rect(598, 100, 26, 18, '#4F8F52') + rect(592, 106, 12, 10, '#5FA562') + rect(616, 104, 14, 10, '#5FA562') + rect(605, 94, 12, 10, '#6FAE6B');
+  // two shelves: spices on top, bowls and a mug below
+  for (const y of [66, 126]) s += rect(686, y, 130, 7, C.woodL) + rect(686, y + 7, 130, 3, C.woodD) + rect(698, y + 10, 6, 8, C.woodD) + rect(798, y + 10, 6, 8, C.woodD);
+  [C.coral, C.sun, '#6FAE6B', '#F09A4A'].forEach((c, i) => (s += rect(694 + i * 30, 36, 22, 30, '#DCE6EC') + rect(694 + i * 30, 46, 22, 20, c) + rect(697 + i * 30, 30, 16, 7, C.woodD) + rect(697 + i * 30, 40, 4, 20, '#FFFFFF', ' opacity=".5"')));
+  return s + rect(694, 108, 40, 6, '#566890') + rect(698, 114, 32, 6, '#566890') + rect(704, 120, 20, 6, '#3E4E70') + rect(698, 102, 32, 6, C.cream) + rect(756, 104, 24, 22, C.coral) + rect(756, 104, 24, 5, C.coralL) + rect(780, 109, 8, 4, C.coral) + rect(785, 109, 4, 12, C.coral) + rect(780, 117, 8, 4, C.coral);
+}
+
 export function kitchenSvg(dish) {
   const W = 840, H = 270, U = 5;
   let s = rect(0, 0, W, H, '#E9DFC4');
@@ -440,14 +462,9 @@ export function kitchenSvg(dish) {
   // me in an apron, stirring
   s += `<g class="spoon"><polygon points="214,74 221,72 236,114 229,114" fill="${C.woodL}"/></g>` + cooking(74, 26, 4) + rect(0, 186, 204, 8, C.woodL) + rect(0, 194, 204, 76, '#3E4E70') + rect(0, 194, 204, 3, '#566890') + rect(24, 208, 92, 48, '#354360') + rect(64, 226, 12, 5, C.sun) + rect(132, 204, 72, 56, C.ink) + rect(146, 220, 58, 30, '#7A3A2A') + `<g class="glow">${rect(154, 227, 50, 18, '#F09A4A')}</g>`;
   s += rect(100, 186, 120, 8, C.woodL);
-  // chalkboard
-  s += rect(424, 24, 392, 146, C.woodD) + rect(434, 34, 372, 126, '#2B3652') + pixelCenter("TODAY'S SIGNATURE DISH", 620, 50, 2.5, C.sun) + rect(500, 78, 240, 2, C.coral);
-  const lines = wrap(dish ? dish.toUpperCase() : '[YOUR DISH HERE]', 18, 2), px = Math.min(3.5, 336 / Math.max(...lines.map((l) => pixelWidth(l, 1))));
-  s += lines.map((l, i) => pixelCenter(l, 620, (lines.length === 1 ? 97 : 88) + i * 30, px, C.cream)).join('');
-  if (!dish) s += rect(446, 88, 348, 42, 'none', ` stroke="${C.cream}" stroke-width="2" stroke-dasharray="8 6" opacity=".6"`);
-  s += pixelCenter('SECONDS ENCOURAGED', 620, 142, 1.6, C.light);
+  s += dish ? menuBoard(dish) : kitchenWall();
   s += rect(452, 168, 60, 18, '#A87256') + rect(458, 158, 14, 12, C.coral) + rect(478, 160, 28, 8, '#F09A4A') + rect(506, 157, 10, 7, '#6FAE6B') + rect(746, 146, 28, 40, C.cream) + rect(746, 146, 28, 6, C.light) + rect(752, 160, 16, 12, C.coral);
-  return scene(W, H, dish ? `Pixel Yasen in an apron, cooking. Today's signature dish: ${dish}` : 'Pixel Yasen in an apron, cooking next to an empty menu board: placeholder for my signature dish', FLAME_DEFS, s,
+  return scene(W, H, dish ? `Pixel Yasen in an apron, cooking. Today's signature dish: ${dish}` : 'Pixel Yasen in an apron, cooking by a window with a view of Vitosha', FLAME_DEFS, s,
     FLAME_STYLE + ME_STYLE + `.glow{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}.steam{opacity:0;animation:steam 3s linear infinite}@keyframes steam{0%{opacity:0;transform:translateY(0)}20%{opacity:.95}100%{opacity:0;transform:translate(6px,-56px)}}` +
       `.spoon{animation:spoon 1.2s ease-in-out infinite alternate}@keyframes spoon{to{transform:translateX(8px)}}`);
 }
