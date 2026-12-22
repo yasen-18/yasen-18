@@ -249,7 +249,7 @@ function songText(str, x, y, px, maxW, fill, align = 'left') {
 const minutes = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
 
 /** status: playing | last | house (Spotify not connected, so my all-time favourites). */
-export function setlistSvg({ status = 'house', title, artist, progress = 0, duration = 0, artists = [] }) {
+export function setlistSvg({ status = 'house', title, artist, progress = 0, duration = 0, artists = [], topArtists = status !== 'house' }) {
   const W = 840, H = 400, live = status === 'playing', cx = 146, cy = 124;
   let s = '';
   for (let i = 0; i < 24; i += 2) {
@@ -275,7 +275,7 @@ export function setlistSvg({ status = 'house', title, artist, progress = 0, dura
     s += rect(x, 200, w - 74, 8, '#3E4E70') + `<g class="bar">${rect(x, 200, w - 74, 8, C.coral)}</g>` + pixelText(minutes(duration), x + w - pixelWidth(minutes(duration), 2), 197, 2, C.light);
   } else for (let i = 0; i < 43; i++) s += rect(x + i * 12, 204 - (i % 3) * 2, 6, 4 + (i % 3) * 4, '#3E4E70');
   // the four artists played most
-  s += rect(24, 244, 792, 3, '#3E4E70') + pixelCenter(status === 'house' ? 'ALL-TIME FAVOURITES' : 'MY TOP ARTISTS, LAST 4 WEEKS', W / 2, 256, 2.2, C.light);
+  s += rect(24, 244, 792, 3, '#3E4E70') + pixelCenter(topArtists ? 'MY TOP ARTISTS, LAST 4 WEEKS' : 'ALL-TIME FAVOURITES', W / 2, 256, 2.2, C.light);
   artists.slice(0, 4).forEach((name, i) => {
     const tw = 388, tx = 24 + (i % 2) * (tw + 16), top = 282 + Math.floor(i / 2) * 56, body = i % 3 ? '#3E4E70' : '#566890';
     s += rect(tx, top, tw, 50, C.ink) + rect(tx + 3, top + 3, tw - 6, 44, body) + rect(tx + 56, top + 8, tw - 112, 34, C.cream) + rect(tx + 56, top + 38, tw - 112, 4, [C.coral, C.sun, C.sun, C.coral][i % 4]);
@@ -283,7 +283,7 @@ export function setlistSvg({ status = 'house', title, artist, progress = 0, dura
     s += songText(name, tx + tw / 2, top + 13, 3, tw - 132, C.ink, 'center');
   });
   const done = duration ? Math.min(1, progress / duration) : 0;
-  return scene(W, H, `${label.toLowerCase()}: ${title} by ${artist}. ${status === 'house' ? 'Favourites' : 'Top artists of the last four weeks'}: ${artists.slice(0, 4).join('; ')}`, '', s,
+  return scene(W, H, `${label.toLowerCase()}: ${title} by ${artist}. ${topArtists ? 'Top artists of the last four weeks' : 'Favourites'}: ${artists.slice(0, 4).join('; ')}`, '', s,
     `.reel{animation:turn 4s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}.spin{transform-origin:${cx - 6}px ${cy}px;animation:turn 3s linear infinite}.cursor{animation:cursor 1.1s steps(1,end) infinite}@keyframes cursor{50%{opacity:.25}}` +
       `.bar{transform-origin:${x}px 0;transform:scaleX(${n(done)});animation:bar ${n(Math.max(1, (duration - progress) / 1000))}s linear forwards}@keyframes bar{to{transform:scaleX(1)}}`);
 }

@@ -2,6 +2,8 @@
  * What is playing on Spotify right now (or was playing last), plus the top artists of the last four weeks.
  * Needs SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET and SPOTIFY_REFRESH_TOKEN (scripts/spotify-login.mjs makes the last one).
  */
+import CONFIG from './config.mjs';
+
 let token = { value: null, until: 0 }; // kept while the function stays warm, so most visits skip the login step
 
 async function accessToken({ SPOTIFY_CLIENT_ID: id, SPOTIFY_CLIENT_SECRET: secret, SPOTIFY_REFRESH_TOKEN: refresh }) {
@@ -31,16 +33,20 @@ export async function loadMusic(env = process.env) {
     if (!res.ok) throw new Error(`${path.split('?')[0]} answered ${res.status}`);
     return res.json();
   };
-  const [now, top] = await Promise.all([get('player/currently-playing'), get('top/artists?time_range=short_term&limit=4')]);
+  // The song matters most, so a request that fails only costs its own part of the picture.
+  const optional = (path) => get(path).catch((err) => (console.error(`Spotify: ${err.message}`), null));
+  const [now, top] = await Promise.all([optional('player/currently-playing?additional_types=track,episode'), optional('top/artists?time_range=short_term&limit=4')]);
   const track = now?.item ?? (await get('player/recently-played?limit=1'))?.items?.[0]?.track;
   if (!track) throw new Error('no songs yet');
+  const names = (top?.items ?? []).map((a) => a.name);
   return {
     status: now?.is_playing && now.item ? 'playing' : 'last',
     title: cleanTitle(track.name),
-    artist: track.artists.map((a) => a.name).join(', '),
-    progress: now?.item ? now.progress_ms : 0,
+    artist: track.artists?.map((a) => a.name).join(', ') ?? track.show?.name ?? '', // a podcast has a show instead of artists
+    progress: now?.item ? (now.progress_ms ?? 0) : 0,
     duration: track.duration_ms,
     url: track.external_urls?.spotify,
-    artists: (top?.items ?? []).map((a) => a.name),
+    artists: names.length ? names : CONFIG.music.artists,
+    topArtists: names.length > 0,
   };
 }
