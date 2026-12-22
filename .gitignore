@@ -1,3 +1,5 @@
 dist/
 # Local look at the profile, made by scripts/preview.mjs (GitHub would show it as source code, not a page).
 preview.html
+# Spotify keys. Never commit these.
+.env

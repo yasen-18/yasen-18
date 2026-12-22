@@ -1,0 +1,49 @@
+name: Redraw the profile
+
+on:
+  schedule:
+    - cron: '17 9 * * *' # every day at 09:17 UTC (11:17 in Sofia in winter, 12:17 in summer)
+  workflow_dispatch: # the "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths: ['scripts/**', '.github/workflows/profile.yml'] # redraw right away when the generator or config changes
+
+permissions:
+  contents: write # lets the bot commit the redrawn images
+
+concurrency:
+  group: profile
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Redraw the banner, stats and project cards
+        run: node scripts/draw.mjs
+        env:
+          # Optional: add a PROFILE_TOKEN secret (a personal access token) to also count private contributions.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Commit the new images
+        run: |
+          git add assets README.md
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]' # the replay below needs a name too
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "Redraw the banner and stats"
+          # If you pushed while this ran, replay on top of your commit and try again.
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

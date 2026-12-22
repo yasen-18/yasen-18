@@ -7,7 +7,7 @@
  *
  *   node scripts/preview.mjs     then open preview.html in a browser (double-click it)
  *
- * Run it again after editing README.md. After `node scripts/doom.mjs`, just refresh the page.
+ * Run it again after editing README.md. After `node scripts/draw.mjs`, just refresh the page.
  * Tip: preview.html#dark-phone opens straight into dark mode at phone width.
  */
 import { readFile, writeFile } from 'node:fs/promises';
@@ -22,7 +22,7 @@ const res = await fetch('https://api.github.com/markdown', {
   headers: {
     Accept: 'application/vnd.github+json',
     'Content-Type': 'application/json',
-    'User-Agent': 'doom-profile-preview',
+    'User-Agent': 'profile-preview',
     ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
   },
   body: JSON.stringify({ text: markdown, mode: 'gfm', context: `${CONFIG.user}/${CONFIG.user}` }),
@@ -42,7 +42,7 @@ body = body.replaceAll(`https://raw.githubusercontent.com/${CONFIG.user}/${CONFI
 // Every load of the real counter adds a profile view, so the preview shows a stand-in badge.
 body = body.replace(
   /https:\/\/komarev\.com\/ghpvc\/\?[^"]+/g,
-  'https://img.shields.io/badge/SUBJECTS_WHO_KNELT-preview-1B5E20?style=for-the-badge&amp;labelColor=555555',
+  'https://img.shields.io/badge/VISITORS-preview-C85A62?style=for-the-badge&amp;labelColor=1B1E29',
 );
 
 const built = new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
@@ -55,8 +55,8 @@ const page = `<!doctype html>
 <link id="css-light" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.8.1/github-markdown-light.css">
 <link id="css-dark" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.8.1/github-markdown-dark.css" disabled>
 <style>
-  :root { --page: #ffffff; --bar: #f6f8fa; --line: #d1d9e0; --text: #1f2328; --muted: #59636e; --on: #1B5E20; --on-text: #ffffff; }
-  :root[data-theme="dark"] { --page: #0d1117; --bar: #151b23; --line: #3d444d; --text: #f0f6fc; --muted: #9198a1; --on: #39FF14; --on-text: #0d1117; }
+  :root { --page: #ffffff; --bar: #f6f8fa; --line: #d1d9e0; --text: #1f2328; --muted: #59636e; --on: #3E4E70; --on-text: #ffffff; }
+  :root[data-theme="dark"] { --page: #0d1117; --bar: #151b23; --line: #3d444d; --text: #f0f6fc; --muted: #9198a1; --on: #FFD97A; --on-text: #0d1117; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--page); color: var(--text);
     font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }

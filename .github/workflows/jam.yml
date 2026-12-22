@@ -1,0 +1,53 @@
+name: Jam with me
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write # commits the new note
+  issues: write # replies and closes the issue
+
+jobs:
+  play:
+    if: startsWith(github.event.issue.title, 'jam:')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: jam
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main # the newest notes, also when this run had to wait
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      # The title is never pasted into a command: the script reads it from GitHub and checks it.
+      - name: Add the notes and redraw the tab
+        run: node scripts/jam.mjs play
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Commit the new tab
+        run: |
+          git add data/jam.json assets/jam.svg
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]' # the replay below needs a name too
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "Add a note to the jam"
+          # If something else was pushed while this ran, replay on top of it and try again.
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Reply and close
+        run: node scripts/jam.mjs reply
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
