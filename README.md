@@ -38,7 +38,7 @@ When I'm not coding, I'm slapping a **bass**, stuck on a boss fight or cooking s
 <p align="center">Into <b>bass</b>, and <b>slap bass</b> most of all. Always on the bill: <b>Primus</b>, Jamiroquai, Tyler, The Creator, SZA and Steve Lacy.</p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/yasen-18/yasen-18/main/assets/setlist.svg" width="100%" alt="A record player with the song I am playing on Spotify, or played last, and cassettes for my top artists of the last four weeks">
+  <a href="https://yasen-18.vercel.app/api/setlist?open"><img src="https://yasen-18.vercel.app/api/setlist" width="100%" alt="A record player with the song I am playing on Spotify, or played last, and cassettes for my top artists"></a>
 </p>
 
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yasen-18/yasen-18/main/assets/title-games-dark.svg"><img src="https://raw.githubusercontent.com/yasen-18/yasen-18/main/assets/title-games-light.svg" width="620" alt="Save files: favourite games"></picture></h3>
