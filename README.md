@@ -28,7 +28,7 @@ Hi, I'm **Yasen**, a student developer in **Sofia, Bulgaria**. I build websites,
 When I'm not coding, I'm slapping a **bass**, stuck on a boss fight or cooking something good.
 
 <!-- working:start -->
-🛠️ **Working on:** [petmaker](https://github.com/yasen-18/petmaker). Turn one picture into an animated desktop pet (Windows, offline)
+🛠️ **Working on:** [filesystem-dungeon](https://github.com/yasen-18/filesystem-dungeon). A 3D dungeon crawler in your terminal, where your folders are rooms and your files are loot
 <!-- working:end -->
 
 <br clear="right">
